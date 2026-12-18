@@ -11,6 +11,7 @@ action-rsi/
 ├── lib/prompts/dimensions.ts  built-in prompts, used when the submodule is absent
 ├── submodules/                agent-roledefinitions git submodule (role prompts)
 ├── .github/workflows/         rsi-audit.yml matrix workflow
+├── tests/                     runs the committed llm-analyze bundle against a stand-in provider
 ├── specs/features/            feature specs
 ├── logs/history/              audit run history
 └── .agents/CONTEXT.md         architecture notes for agents; keep it current

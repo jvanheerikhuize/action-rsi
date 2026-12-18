@@ -106,6 +106,12 @@ async function run(): Promise<void> {
     }
   }
 
+  // An audit in which no pass ran is a failed audit, not a clean repository.
+  const failed = passes.filter((p) => !passResults.some((r) => r.pass === p));
+  if (passResults.length === 0) {
+    throw new Error(`No audit pass succeeded (${failed.join(", ") || "no valid pass requested"}); see the warnings above.`);
+  }
+
   // Apply context updates to the persistent context and write updated CONTEXT.md.
   const updatedContext: PersistentContext = bundle.persistentContext
     ? applyContextUpdates(bundle.persistentContext, {
@@ -129,7 +135,10 @@ async function run(): Promise<void> {
     staticFindings: bundle.staticAnalysis.topFindings,
     llmFindings: allFindings,
     cost,
-    summary: summaries.join(" ") || "Audit completed with no narrative summary.",
+    summary: [
+      summaries.join(" ") || "Audit completed with no narrative summary.",
+      ...(failed.length ? [`Incomplete: failed passes: ${failed.join(", ")}.`] : []),
+    ].join(" "),
     contextUpdated: bundle.persistentContext != null,
     bootstrapped: bundle.isBootstrap,
   };

@@ -53,9 +53,8 @@ on:
         type: string
         default: 'spec'
 
-  schedule:
-    # Weekly full audit Sundays 03:00 UTC
-    - cron: '0 3 * * 0'
+  # No schedule: the nightly audit runs on the owner's workstation (`ws-rsi` in agentic-workspace)
+  # on the budget that is left there. Dispatch this workflow when a provider key is configured.
 
 permissions:
   contents: write
