@@ -17,15 +17,15 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/exec": "^1.1.1",
-    "@actions/github": "^6.0.0"
+    "@actions/core": "^2.0.3",
+    "@actions/exec": "^2.0.0",
+    "@actions/github": "^8.0.1"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
+    "@vercel/ncc": "^0.38.0",
     "typescript": "^5.7.0",
-    "vitest": "^3.0.0",
-    "@vercel/ncc": "^0.38.0"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=20"
