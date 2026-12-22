@@ -230,14 +230,14 @@ jobs:
 
       - name: Build portfolio summary
         run: |
-          mkdir -p logs/history/$(date -u +%Y-%m-%d)
+          mkdir -p "$RUNNER_TEMP/history"
           total_cost=0
           total_findings=0
           for dir in audit-artifacts/audit-*; do
             [ -d "$dir" ] || continue
             repo="${dir##*/audit-}"
             if [ -f "$dir/audit-result.json" ]; then
-              cp "$dir/audit-result.json" "logs/history/$(date -u +%Y-%m-%d)/${repo}.json"
+              cp "$dir/audit-result.json" "$RUNNER_TEMP/history/${repo}.json"
               cost=$(jq -r '.cost.totalUsd // 0' "$dir/audit-result.json")
               count=$(jq -r '.llmFindings | length' "$dir/audit-result.json")
               total_cost=$(awk "BEGIN {print $total_cost + $cost}")
@@ -248,12 +248,5 @@ jobs:
           echo ""
           echo "Portfolio totals: $total_findings findings, \$$(printf '%.4f' $total_cost)"
 
-      - name: Commit audit history
-        run: |
-          if [ -n "$(git status --porcelain logs/ 2>/dev/null)" ]; then
-            git config user.name  "rsi-bot"
-            git config user.email "rsi-bot@users.noreply.github.com"
-            git add logs/
-            git commit -m "RSI: audit history $(date -u +%Y-%m-%d)"
-            git push
-          fi
+      - name: Save audit history (branch audit-history)
+        run: .github/scripts/save-history.sh "$RUNNER_TEMP/history"
