@@ -11,9 +11,9 @@ action-rsi/
 ├── lib/prompts/dimensions.ts  built-in prompts, used when the submodule is absent
 ├── submodules/                agent-roledefinitions git submodule (role prompts)
 ├── .github/workflows/         rsi-audit.yml matrix workflow
+├── .github/scripts/           save-history.sh: audit results to branch audit-history
 ├── tests/                     runs the committed llm-analyze bundle against a stand-in provider
 ├── specs/features/            feature specs
-├── logs/history/              audit run history
 └── .agents/CONTEXT.md         architecture notes for agents; keep it current
 ```
 
@@ -27,3 +27,4 @@ action-rsi/
 ## Rules
 1. Run `git submodule update --init` before working on prompts.
 2. Update `.agents/CONTEXT.md` when architecture or entry points change.
+3. Audit run history lives on the orphan branch `audit-history` (`logs/history/<date>/<repo>.json`). Never merge or delete it.

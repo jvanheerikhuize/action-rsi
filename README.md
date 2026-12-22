@@ -62,6 +62,7 @@ Passes run in parallel; the persistent context is cached at the provider level s
 Workflow: `.github/workflows/rsi-audit.yml` (`workflow_dispatch` only). It has no schedule: the owner's nightly
 audits run locally, following the same audit, synthesis and pull request steps. A run in which every LLM pass fails
 (for example on a rejected API key) ends as failed, and a partly failed run names the missing passes in its summary.
+Results of each run are saved on the branch [`audit-history`](../../tree/audit-history), so `main` takes no direct pushes.
 
 Secrets required on this repo:
 
